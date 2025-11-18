@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{C249CD30-D2DC-4A7A-883D-E1197061267A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CHIMacro</RootNamespace>
+    <AssemblyName>CHIMacro</AssemblyName>
+    <TargetFrameworkVersion>v3.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="TestForms\FormLSV.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestForms\FormLSV.Designer.cs">
+      <DependentUpon>FormLSV.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestForms\FormIMP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestForms\FormIMP.Designer.cs">
+      <DependentUpon>FormIMP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestForms\FormOCPT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestForms\FormOCPT.Designer.cs">
+      <DependentUpon>FormOCPT.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestForms\FormCP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestForms\FormCP.Designer.cs">
+      <DependentUpon>FormCP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestForms\FormTAFEL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestForms\FormTAFEL.Designer.cs">
+      <DependentUpon>FormTAFEL.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestForms\FormCV.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestForms\FormCV.Designer.cs">
+      <DependentUpon>FormCV.cs</DependentUpon>
+    </Compile>
+    <Compile Include="TestForms\FormIT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TestForms\FormIT.Designer.cs">
+      <DependentUpon>FormIT.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Status.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Test\AbstractTest.cs" />
+    <Compile Include="Test\OCP.cs" />
+    <Compile Include="Test\CP.cs" />
+    <Compile Include="Test\IMP.cs" />
+    <Compile Include="Test\IT.cs" />
+    <Compile Include="Test\TAFEL.cs" />
+    <Compile Include="Test\CV.cs" />
+    <Compile Include="Test\LSV.cs" />
+    <EmbeddedResource Include="TestForms\FormCP.resx">
+      <DependentUpon>FormCP.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestForms\FormIT.resx">
+      <DependentUpon>FormIT.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="TestForms\FormLSV.resx">
+      <DependentUpon>FormLSV.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="TestForms\FormTAFEL.resx">
+      <DependentUpon>FormTAFEL.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
