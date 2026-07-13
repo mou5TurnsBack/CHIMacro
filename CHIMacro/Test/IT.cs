@@ -7,9 +7,10 @@
         public double st;
         public double qt;
         public int sens;
-
+        public static int countIT = 0;
         public IT()
         {
+            countIT++;
             tech = "i-t";
             ei = 0;
             si = 0.1;
@@ -18,9 +19,9 @@
             sens = 6;
             fileName = "Run unsaved";
         }
-
         public IT(double ei, double si, double st, double qt, int sens, string fileName)
         {
+            countIT++;
             tech = "i-t";
             this.ei = ei;
             this.si = si;
@@ -29,7 +30,14 @@
             this.sens = sens;
             this.fileName = fileName;
         }
-
+        public override string AutoNaming()
+        {
+            return $"it_{ei}_{countIT}";
+        }
+        public override string ToString()
+        {
+            return AutoNaming();
+        }
         public override string GetCommand()
         {
             return

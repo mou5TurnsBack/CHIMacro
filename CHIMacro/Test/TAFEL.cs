@@ -10,9 +10,10 @@
         public double qt;
         public int sens;
         public bool isAutosens;
-
+        public static int countTAFEL = 0;
         public TAFEL()
         {
+            countTAFEL++;
             tech = "tafel";
             ei = 0;
             ef = 0;
@@ -24,9 +25,9 @@
             isAutosens = false;
             fileName = "Run unsaved";
         }
-
         public TAFEL(double ei, double ef, int cl, double ht, double v, double qt, int sens, bool isAutosens, string fileName)
         {
+            countTAFEL++;
             tech = "tafel";
             this.ei = ei;
             this.ef = ef;
@@ -38,7 +39,14 @@
             this.isAutosens = isAutosens;
             this.fileName = fileName;
         }
-
+        public override string AutoNaming()
+        {
+            return $"TAFEL_{ei}_{ef}_{v}_{countTAFEL}";
+        }
+        public override string ToString()
+        {
+            return AutoNaming();
+        }
         public override string GetCommand()
         {
             string flagAuto = isAutosens ? "autosens\n\n" : "\n";

@@ -9,9 +9,10 @@
         public double qt;
         public int sens;
         public bool isImpAutosens;
-
+        public static int countIMP = 0;
         public IMP()
         {
+            countIMP++;
             tech = "imp";
             ei = 0;
             fl = 0.01;
@@ -22,9 +23,9 @@
             isImpAutosens = true;
             fileName = "Run unsaved";
         }
-
         public IMP(double ei, double fl, double fh, double amp, double qt, int sens, bool isImpAutosens, string fileName)
         {
+            countIMP++;
             tech = "imp";
             this.ei = ei;
             this.fl = fl;
@@ -35,7 +36,14 @@
             this.isImpAutosens = isImpAutosens;
             this.fileName = fileName;
         }
-
+        public override string AutoNaming()
+        {
+            return $"IMP_{ei}_{countIMP}";
+        }
+        public override string ToString()
+        {
+            return AutoNaming();
+        }
         public override string GetCommand()
         {
             string flagAuto = isImpAutosens ? "impautosens\n\n" : "\n";

@@ -13,8 +13,11 @@
         public int sens;
         public bool isAutosens;
 
+        public static int countCV = 0;
+
         public CV()
         {
+            countCV++;
             tech = "cv";
             // default parameters
             ei = 0;
@@ -32,6 +35,7 @@
 
         public CV(double ei, double eh, double el, PN pn, double v, int cl, double si, double qt, int sens, bool isAutosens, string fileName)
         {
+            countCV++;
             tech = "cv";
             // parameters
             this.ei = ei;
@@ -45,6 +49,19 @@
             this.sens = sens;
             this.isAutosens = isAutosens;
             this.fileName = fileName;
+        }
+
+        public override string AutoNaming()
+        {
+            if (pn == PN.p)
+                return $"CV_{el}_{eh}_{v}_{countCV}";
+            else
+                return $"CV_{eh}_{el}_{v}_{countCV}";
+        }
+
+        public override string ToString()
+        {
+            return AutoNaming();
         }
 
         public override string GetCommand()

@@ -12,9 +12,10 @@
         public double si;
         public int cl;
         public Priority priority;
-
+        public static int countCP = 0;
         public CP()
         {
+            countCP++;
             tech = "cp";
             ic = 0.001;
             ia = 0.001;
@@ -28,9 +29,9 @@
             priority = Priority.time;
             fileName = "Run unsaved";
         }
-
         public CP(double ic, double ia, double eh, double el, double tc, double ta, PN pn, double si, int cl, Priority priority, string fileName)
         {
+            countCP++;
             tech = "cp";
             this.ic = ic;
             this.ia = ia;
@@ -44,7 +45,17 @@
             this.priority = priority;
             this.fileName = fileName;
         }
-
+        public override string AutoNaming()
+        {
+            if (pn == PN.p)
+                return $"CP_{ic}_{countCP}";
+            else
+                return $"CP_{ia}_{countCP}";
+        }
+        public override string ToString()
+        {
+            return AutoNaming();
+        }
         public override string GetCommand()
         {
             string pnStr = pn == PN.p ? "p" : "n";

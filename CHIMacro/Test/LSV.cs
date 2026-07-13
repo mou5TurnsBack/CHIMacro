@@ -9,11 +9,11 @@
         public double qt;
         public int sens;
         public bool isAutosens;
-
+        public static int countLSV = 0;
         public LSV()
         {
+            countLSV++;
             tech = "lsv";
-            // default parameters
             ei = 0;
             ef = 0;
             v = 0.1;
@@ -23,11 +23,10 @@
             isAutosens = false;
             fileName = "Run unsaved";
         }
-
         public LSV(double ei, double ef, double v, double si, double qt, int sens, bool isAutosens, string fileName)
         {
+            countLSV++;
             tech = "lsv";
-            // parameters
             this.ei = ei;
             this.ef = ef;
             this.v = v;
@@ -37,7 +36,14 @@
             this.isAutosens = isAutosens;
             this.fileName = fileName;
         }
-
+        public override string AutoNaming()
+        {
+            return $"LSV_{ei}_{ef}_{v}_{countLSV}";
+        }
+        public override string ToString()
+        {
+            return AutoNaming();
+        }
         public override string GetCommand()
         {
             string flagAuto = isAutosens ? "autosens\n\n" : "\n";

@@ -8,6 +8,7 @@
         public enum Priority { time, potential };
 
         public abstract string GetCommand();
+        public abstract string AutoNaming();
     }
 
 }
