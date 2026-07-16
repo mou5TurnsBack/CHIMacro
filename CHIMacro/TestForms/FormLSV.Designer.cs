@@ -46,6 +46,7 @@
             this.chk_auxSignal = new System.Windows.Forms.CheckBox();
             this.lbl_fileName = new System.Windows.Forms.Label();
             this.txt_fileName = new System.Windows.Forms.TextBox();
+            this.checkBoxAutoNaming = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // btnOK
@@ -66,13 +67,14 @@
             this.btnCancel.TabIndex = 1;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // lbl_ei
             // 
             this.lbl_ei.AutoSize = true;
             this.lbl_ei.Location = new System.Drawing.Point(28, 33);
             this.lbl_ei.Name = "lbl_ei";
-            this.lbl_ei.Size = new System.Drawing.Size(55, 15);
+            this.lbl_ei.Size = new System.Drawing.Size(87, 15);
             this.lbl_ei.TabIndex = 2;
             this.lbl_ei.Text = "Init E (V)";
             // 
@@ -80,7 +82,7 @@
             // 
             this.txt_ei.Location = new System.Drawing.Point(180, 30);
             this.txt_ei.Name = "txt_ei";
-            this.txt_ei.Size = new System.Drawing.Size(220, 23);
+            this.txt_ei.Size = new System.Drawing.Size(220, 25);
             this.txt_ei.TabIndex = 3;
             // 
             // lbl_ef
@@ -88,7 +90,7 @@
             this.lbl_ef.AutoSize = true;
             this.lbl_ef.Location = new System.Drawing.Point(28, 66);
             this.lbl_ef.Name = "lbl_ef";
-            this.lbl_ef.Size = new System.Drawing.Size(67, 15);
+            this.lbl_ef.Size = new System.Drawing.Size(95, 15);
             this.lbl_ef.TabIndex = 4;
             this.lbl_ef.Text = "Final E (V)";
             // 
@@ -96,7 +98,7 @@
             // 
             this.txt_ef.Location = new System.Drawing.Point(180, 63);
             this.txt_ef.Name = "txt_ef";
-            this.txt_ef.Size = new System.Drawing.Size(220, 23);
+            this.txt_ef.Size = new System.Drawing.Size(220, 25);
             this.txt_ef.TabIndex = 5;
             // 
             // lbl_v
@@ -104,7 +106,7 @@
             this.lbl_v.AutoSize = true;
             this.lbl_v.Location = new System.Drawing.Point(28, 99);
             this.lbl_v.Name = "lbl_v";
-            this.lbl_v.Size = new System.Drawing.Size(87, 15);
+            this.lbl_v.Size = new System.Drawing.Size(127, 15);
             this.lbl_v.TabIndex = 6;
             this.lbl_v.Text = "Scan Rate (V/s)";
             // 
@@ -112,7 +114,7 @@
             // 
             this.txt_v.Location = new System.Drawing.Point(180, 96);
             this.txt_v.Name = "txt_v";
-            this.txt_v.Size = new System.Drawing.Size(220, 23);
+            this.txt_v.Size = new System.Drawing.Size(220, 25);
             this.txt_v.TabIndex = 7;
             // 
             // lbl_si
@@ -120,7 +122,7 @@
             this.lbl_si.AutoSize = true;
             this.lbl_si.Location = new System.Drawing.Point(28, 132);
             this.lbl_si.Name = "lbl_si";
-            this.lbl_si.Size = new System.Drawing.Size(106, 15);
+            this.lbl_si.Size = new System.Drawing.Size(159, 15);
             this.lbl_si.TabIndex = 8;
             this.lbl_si.Text = "Sample Interval (V)";
             // 
@@ -128,7 +130,7 @@
             // 
             this.txt_si.Location = new System.Drawing.Point(180, 129);
             this.txt_si.Name = "txt_si";
-            this.txt_si.Size = new System.Drawing.Size(220, 23);
+            this.txt_si.Size = new System.Drawing.Size(220, 25);
             this.txt_si.TabIndex = 9;
             // 
             // lbl_qt
@@ -136,7 +138,7 @@
             this.lbl_qt.AutoSize = true;
             this.lbl_qt.Location = new System.Drawing.Point(28, 165);
             this.lbl_qt.Name = "lbl_qt";
-            this.lbl_qt.Size = new System.Drawing.Size(86, 15);
+            this.lbl_qt.Size = new System.Drawing.Size(135, 15);
             this.lbl_qt.TabIndex = 10;
             this.lbl_qt.Text = "Quiet Time (sec)";
             // 
@@ -144,7 +146,7 @@
             // 
             this.txt_qt.Location = new System.Drawing.Point(180, 162);
             this.txt_qt.Name = "txt_qt";
-            this.txt_qt.Size = new System.Drawing.Size(220, 23);
+            this.txt_qt.Size = new System.Drawing.Size(220, 25);
             this.txt_qt.TabIndex = 11;
             // 
             // lbl_sens
@@ -152,7 +154,7 @@
             this.lbl_sens.AutoSize = true;
             this.lbl_sens.Location = new System.Drawing.Point(28, 198);
             this.lbl_sens.Name = "lbl_sens";
-            this.lbl_sens.Size = new System.Drawing.Size(92, 15);
+            this.lbl_sens.Size = new System.Drawing.Size(143, 15);
             this.lbl_sens.TabIndex = 12;
             this.lbl_sens.Text = "Sensitivity (A/V)";
             // 
@@ -209,7 +211,7 @@
             this.lbl_fileName.AutoSize = true;
             this.lbl_fileName.Location = new System.Drawing.Point(28, 330);
             this.lbl_fileName.Name = "lbl_fileName";
-            this.lbl_fileName.Size = new System.Drawing.Size(63, 15);
+            this.lbl_fileName.Size = new System.Drawing.Size(79, 15);
             this.lbl_fileName.TabIndex = 17;
             this.lbl_fileName.Text = "File Name";
             // 
@@ -217,14 +219,26 @@
             // 
             this.txt_fileName.Location = new System.Drawing.Point(180, 327);
             this.txt_fileName.Name = "txt_fileName";
-            this.txt_fileName.Size = new System.Drawing.Size(575, 23);
+            this.txt_fileName.Size = new System.Drawing.Size(575, 25);
             this.txt_fileName.TabIndex = 18;
+            // 
+            // checkBoxAutoNaming
+            // 
+            this.checkBoxAutoNaming.AutoSize = true;
+            this.checkBoxAutoNaming.Location = new System.Drawing.Point(638, 288);
+            this.checkBoxAutoNaming.Name = "checkBoxAutoNaming";
+            this.checkBoxAutoNaming.Size = new System.Drawing.Size(117, 19);
+            this.checkBoxAutoNaming.TabIndex = 19;
+            this.checkBoxAutoNaming.Text = "Auto Naming";
+            this.checkBoxAutoNaming.UseVisualStyleBackColor = true;
+            this.checkBoxAutoNaming.CheckedChanged += new System.EventHandler(this.checkBoxAutoNaming_CheckedChanged);
             // 
             // FormLSV
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 380);
+            this.Controls.Add(this.checkBoxAutoNaming);
             this.Controls.Add(this.txt_fileName);
             this.Controls.Add(this.lbl_fileName);
             this.Controls.Add(this.chk_auxSignal);
@@ -271,5 +285,6 @@
         private System.Windows.Forms.CheckBox chk_auxSignal;
         private System.Windows.Forms.Label lbl_fileName;
         private System.Windows.Forms.TextBox txt_fileName;
+        private System.Windows.Forms.CheckBox checkBoxAutoNaming;
     }
 }

@@ -41,6 +41,7 @@
             this.cbo_sens = new System.Windows.Forms.ComboBox();
             this.lbl_fileName = new System.Windows.Forms.Label();
             this.txt_fileName = new System.Windows.Forms.TextBox();
+            this.checkBoxAutoNaming = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // btnOK
@@ -61,6 +62,7 @@
             this.btnCancel.TabIndex = 1;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.UseVisualStyleBackColor = true;
+            this.btnCancel.Click += new System.EventHandler(this.btnCancel_Click);
             // 
             // lbl_ei
             // 
@@ -172,11 +174,23 @@
             this.txt_fileName.Size = new System.Drawing.Size(575, 25);
             this.txt_fileName.TabIndex = 13;
             // 
+            // checkBoxAutoNaming
+            // 
+            this.checkBoxAutoNaming.AutoSize = true;
+            this.checkBoxAutoNaming.Location = new System.Drawing.Point(638, 173);
+            this.checkBoxAutoNaming.Name = "checkBoxAutoNaming";
+            this.checkBoxAutoNaming.Size = new System.Drawing.Size(117, 19);
+            this.checkBoxAutoNaming.TabIndex = 14;
+            this.checkBoxAutoNaming.Text = "Auto Naming";
+            this.checkBoxAutoNaming.UseVisualStyleBackColor = true;
+            this.checkBoxAutoNaming.CheckedChanged += new System.EventHandler(this.checkBoxAutoNaming_CheckedChanged);
+            // 
             // FormIT
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 278);
+            this.Controls.Add(this.checkBoxAutoNaming);
             this.Controls.Add(this.txt_fileName);
             this.Controls.Add(this.lbl_fileName);
             this.Controls.Add(this.cbo_sens);
@@ -213,5 +227,6 @@
         private System.Windows.Forms.ComboBox cbo_sens;
         private System.Windows.Forms.Label lbl_fileName;
         private System.Windows.Forms.TextBox txt_fileName;
+        private System.Windows.Forms.CheckBox checkBoxAutoNaming;
     }
 }

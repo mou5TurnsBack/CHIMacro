@@ -9,10 +9,8 @@
         public double qt;
         public int sens;
         public bool isImpAutosens;
-        public static int countIMP = 0;
         public IMP()
         {
-            countIMP++;
             tech = "imp";
             ei = 0;
             fl = 0.01;
@@ -25,7 +23,6 @@
         }
         public IMP(double ei, double fl, double fh, double amp, double qt, int sens, bool isImpAutosens, string fileName)
         {
-            countIMP++;
             tech = "imp";
             this.ei = ei;
             this.fl = fl;
@@ -36,9 +33,36 @@
             this.isImpAutosens = isImpAutosens;
             this.fileName = fileName;
         }
+        public IMP(IMP gimp)
+        {
+            tech = "imp";
+            ei = gimp.ei;
+            fl = gimp.fl;
+            fh = gimp.fh;
+            amp = gimp.amp;
+            qt = gimp.qt;
+            sens = gimp.sens;
+            isImpAutosens = gimp.isImpAutosens;
+            fileName = gimp.fileName;
+        }
+        public override void ChangeTo(AbstractTest gt)
+        {
+            if (gt is IMP gimp)
+            {
+                tech = "imp";
+                ei = gimp.ei;
+                fl = gimp.fl;
+                fh = gimp.fh;
+                amp = gimp.amp;
+                qt = gimp.qt;
+                sens = gimp.sens;
+                isImpAutosens = gimp.isImpAutosens;
+                fileName = gimp.fileName;
+            }
+        }
         public override string AutoNaming()
         {
-            return $"IMP_{ei}_{countIMP}";
+            return $"IMP_{ei}";
         }
         public override string ToString()
         {

@@ -9,10 +9,8 @@
         public double qt;
         public int sens;
         public bool isAutosens;
-        public static int countLSV = 0;
         public LSV()
         {
-            countLSV++;
             tech = "lsv";
             ei = 0;
             ef = 0;
@@ -25,7 +23,6 @@
         }
         public LSV(double ei, double ef, double v, double si, double qt, int sens, bool isAutosens, string fileName)
         {
-            countLSV++;
             tech = "lsv";
             this.ei = ei;
             this.ef = ef;
@@ -36,9 +33,36 @@
             this.isAutosens = isAutosens;
             this.fileName = fileName;
         }
+        public LSV(LSV glsv)
+        {
+            tech = "lsv";
+            ei = glsv.ei;
+            ef = glsv.ef;
+            v = glsv.v;
+            si = glsv.si;
+            qt = glsv.qt;
+            sens = glsv.sens;
+            isAutosens = glsv.isAutosens;
+            fileName = glsv.fileName;
+        }
+        public override void ChangeTo(AbstractTest gt)
+        {
+            if (gt is LSV glsv)
+            {
+                tech = "lsv";
+                ei = glsv.ei;
+                ef = glsv.ef;
+                v = glsv.v;
+                si = glsv.si;
+                qt = glsv.qt;
+                sens = glsv.sens;
+                isAutosens = glsv.isAutosens;
+                fileName = glsv.fileName;
+            }
+        }
         public override string AutoNaming()
         {
-            return $"LSV_{ei}_{ef}_{v}_{countLSV}";
+            return $"LSV_{ei}_{ef}_{v}";
         }
         public override string ToString()
         {

@@ -10,10 +10,8 @@
         public double qt;
         public int sens;
         public bool isAutosens;
-        public static int countTAFEL = 0;
         public TAFEL()
         {
-            countTAFEL++;
             tech = "tafel";
             ei = 0;
             ef = 0;
@@ -27,7 +25,6 @@
         }
         public TAFEL(double ei, double ef, int cl, double ht, double v, double qt, int sens, bool isAutosens, string fileName)
         {
-            countTAFEL++;
             tech = "tafel";
             this.ei = ei;
             this.ef = ef;
@@ -39,9 +36,38 @@
             this.isAutosens = isAutosens;
             this.fileName = fileName;
         }
+        public TAFEL(TAFEL gtafel)
+        {
+            tech = "tafel";
+            ei = gtafel.ei;
+            ef = gtafel.ef;
+            cl = gtafel.cl;
+            ht = gtafel.ht;
+            v = gtafel.v;
+            qt = gtafel.qt;
+            sens = gtafel.sens;
+            isAutosens = gtafel.isAutosens;
+            fileName = gtafel.fileName;
+        }
+        public override void ChangeTo(AbstractTest gt)
+        {
+            if (gt is TAFEL gtafel)
+            {
+                tech = "tafel";
+                ei = gtafel.ei;
+                ef = gtafel.ef;
+                cl = gtafel.cl;
+                ht = gtafel.ht;
+                v = gtafel.v;
+                qt = gtafel.qt;
+                sens = gtafel.sens;
+                isAutosens = gtafel.isAutosens;
+                fileName = gtafel.fileName;
+            }
+        }
         public override string AutoNaming()
         {
-            return $"TAFEL_{ei}_{ef}_{v}_{countTAFEL}";
+            return $"TAFEL_{ei}_{ef}_{v}";
         }
         public override string ToString()
         {

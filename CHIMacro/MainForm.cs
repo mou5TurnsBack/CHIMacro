@@ -15,27 +15,64 @@ namespace CHIMacro
     public partial class MainForm : Form
     {
         string macroPath = null;
-        Test.AbstractTest[] testList = new Test.AbstractTest[1000];
-        int testListIndex = 0;
+
+        [STAThread]
         public static void Main(string[] args)
         {
             MainForm mainForm = new MainForm();
             mainForm.ShowDialog();
         }
 
+        TestForms.FormCP formCP;
+        TestForms.FormCV formCV;
+        TestForms.FormIMP formIMP;
+        TestForms.FormIT formIT;
+        TestForms.FormLSV formLSV;
+        TestForms.FormOCPT formOCPT;
+        TestForms.FormTAFEL formTAFEL;
+
+        CP lastCP;
+        CV lastCV;
+        IMP lastIMP;
+        IT lastIT;
+        LSV lastLSV;
+        OCPT lastOCPT;
+        TAFEL lastTAFEL;
+
+        public AbstractTest pointer;
+
+        public MainForm()
+        {
+            formCP = new TestForms.FormCP(this);
+            formCV = new TestForms.FormCV(this);
+            formIMP = new TestForms.FormIMP(this);
+            formIT = new TestForms.FormIT(this);
+            formLSV = new TestForms.FormLSV(this);
+            formOCPT = new TestForms.FormOCPT(this);
+            formTAFEL = new TestForms.FormTAFEL(this);
+
+            lastCP = new CP();
+            lastCV = new CV();
+            lastIMP = new IMP();
+            lastIT = new IT();
+            lastLSV = new LSV();
+            lastOCPT = new OCPT();
+            lastTAFEL = new TAFEL();
+            InitializeComponent();
+        }
+
+        public enum FileNameValidity {
+            Valid,
+            Invalid_CHI,
+            Invalid_System
+        }
+
         private void readMacro(String path)
         {
-            // Clear counters
-            CP.countCP = 0;
-            CV.countCV = 0;
-            IMP.countIMP = 0;
-            IT.countIT = 0;
-            LSV.countLSV = 0;
-            OCPT.countOCPT = 0;
-            TAFEL.countTAFEL = 0;
-            testListIndex = 0;
-
+            listBoxTests.Items.Clear();
             Status cstatus = new Status();
+            bool isRun = false;
+            bool isSaved = false;
 
             foreach (string line in File.ReadAllLines(path))
             {
@@ -93,71 +130,197 @@ namespace CHIMacro
                     cstatus.priority = AbstractTest.Priority.potential;
                 else if (Regex.IsMatch(trimmed, @"^run$"))
                 {
-                    testList[testListIndex] = cstatus.GetTest();
-                    testListIndex++;
+                    isRun = true;
+                    isSaved = false;
                 }
                 else if ((m = Regex.Match(trimmed, @"^(save|tsave)\s*[:=]\s*(.+)$")).Success)
-                    testList[testListIndex - 1].fileName = m.Groups[2].Value;
+                {
+                    if (isRun & !isSaved)
+                    {
+                        cstatus.fileName = m.Groups[2].Value;
+                        AddTest(cstatus.GetTest());
+                        isSaved = true;
+                    }
+                    isRun = false;
+                    // no else required
+                }
                 else if ((m = Regex.Match(trimmed, @"^folder\s*[:=]\s*(.+)$")).Success)
                     macroPath = m.Groups[1].Value;
             }
         }
-        public MainForm()
+
+        public static FileNameValidity CheckFileNameValidity(string fn)
         {
-            InitializeComponent();
+            if (fn.IndexOfAny(Path.GetInvalidFileNameChars()) != -1)
+                return FileNameValidity.Invalid_System;
+            else if (fn.IndexOf(".") != -1)
+                return FileNameValidity.Invalid_CHI;
+            else
+                return FileNameValidity.Valid;
         }
 
-        
-
-        private void renewListBox()
+        public static string AutoFixFileName(string fn)
         {
-            // completely renew the ListBox
-            // normally use add/insert/remove with AbstractTest, don't use this method
-            listBoxTests.Items.Clear();
-            foreach (AbstractTest test in testList)
-                listBoxTests.Items.Add(test);
+            return fn.Replace('.', '_').Trim();
         }
 
-        TestForms.FormCP formCP = new TestForms.FormCP();
-        TestForms.FormCV formCV = new TestForms.FormCV();
-        TestForms.FormIMP formIMP = new TestForms.FormIMP();
-        TestForms.FormIT formIT = new TestForms.FormIT();
-        TestForms.FormLSV formLSV = new TestForms.FormLSV();
-        TestForms.FormOCPT formOCPT = new TestForms.FormOCPT();
-        TestForms.FormTAFEL formTAFEL = new TestForms.FormTAFEL();
+        public void AddTest(AbstractTest test)
+        {
+            listBoxTests.Items.Add(test);
+            if (test is LSV lsv)
+                lastLSV = lsv;
+            else if (test is CV cv)
+                lastCV = cv;
+            else if (test is TAFEL tafel)
+                lastTAFEL = tafel;
+            else if (test is IT it)
+                lastIT = it;
+            else if (test is IMP imp)
+                lastIMP = imp;
+            else if (test is CP cp)
+                lastCP = cp;
+            else if (test is OCPT ocpt)
+                lastOCPT = ocpt;
+        }
+
+        public void RefreshAll()
+        {
+            // Fix for the provided Refresh()
+            for (int i = 0; i < listBoxTests.Items.Count; i++)
+                listBoxTests.Items[i] = listBoxTests.Items[i];
+        }
         private void MenuItemTCV_Click(object sender, EventArgs e)
         {
+            pointer = new CV(lastCV);
+            formCV.icv.ChangeTo(pointer);
+            formCV.FillParameters();
+            AddTest(pointer);
             formCV.ShowDialog();
         }
-
         private void MenuItemTLSV_Click(object sender, EventArgs e)
         {
+            pointer = new LSV(lastLSV);
+            formLSV.ilsv.ChangeTo(pointer);
+            formLSV.FillParameters();
+            AddTest(pointer);
             formLSV.ShowDialog();
         }
-
         private void MenuItemTTAFEL_Click(object sender, EventArgs e)
         {
+            pointer = new TAFEL(lastTAFEL);
+            formTAFEL.itafel.ChangeTo(pointer);
+            formTAFEL.FillParameters();
+            AddTest(pointer);
             formTAFEL.ShowDialog();
         }
-
         private void MenuItemTIT_Click(object sender, EventArgs e)
         {
+            pointer = new IT(lastIT);
+            formIT.iit.ChangeTo(pointer);
+            formIT.FillParameters();
+            AddTest(pointer);
             formIT.ShowDialog();
         }
-
         private void MenuItemTIMP_Click(object sender, EventArgs e)
         {
+            pointer = new IMP(lastIMP);
+            formIMP.iimp.ChangeTo(pointer);
+            formIMP.FillParameters();
+            AddTest(pointer);
             formIMP.ShowDialog();
         }
-
         private void MenuItemTCP_Click(object sender, EventArgs e)
         {
+            pointer = new CP(lastCP);
+            formCP.icp.ChangeTo(pointer);
+            formCP.FillParameters();
+            AddTest(pointer);
             formCP.ShowDialog();
         }
-
         private void MenuItemTOCPT_Click(object sender, EventArgs e)
         {
+            pointer = new OCPT(lastOCPT);
+            formOCPT.iocpt.ChangeTo(pointer);
+            formOCPT.FillParameters();
+            AddTest(pointer);
             formOCPT.ShowDialog();
+        }
+
+        private void ListBoxTests_DoubleClick(object sender, EventArgs e)
+        {
+            if (listBoxTests.SelectedItem is AbstractTest test)
+            {
+                pointer = test;
+                OpenTestEditForm(test);
+            }
+        }
+        private void ListBoxMenuEdit_Click(object sender, EventArgs e)
+        {
+            if (listBoxTests.SelectedItem is AbstractTest test)
+            {
+                pointer = test;
+                OpenTestEditForm(test);
+            }
+        }
+        private void ListBoxMenuDelete_Click(object sender, EventArgs e)
+        {
+            if (listBoxTests.SelectedIndex != -1)
+            {
+                listBoxTests.Items.RemoveAt(listBoxTests.SelectedIndex);
+            }
+        }
+        private void OpenTestEditForm(AbstractTest test)
+        {
+            if (test is CP cp)
+            {
+                formCP.icp.ChangeTo(cp);
+                formCP.FillParameters();
+                formCP.ShowDialog();
+            }
+            else if (test is CV cv)
+            {
+                formCV.icv.ChangeTo(cv);
+                formCV.FillParameters();
+                formCV.ShowDialog();
+            }
+            else if (test is IMP imp)
+            {
+                formIMP.iimp.ChangeTo(imp);
+                formIMP.FillParameters();
+                formIMP.ShowDialog();
+            }
+            else if (test is IT it)
+            {
+                formIT.iit.ChangeTo(it);
+                formIT.FillParameters();
+                formIT.ShowDialog();
+            }
+            else if (test is LSV lsv)
+            {
+                formLSV.ilsv.ChangeTo(lsv);
+                formLSV.FillParameters();
+                formLSV.ShowDialog();
+            }
+            else if (test is OCPT ocpt)
+            {
+                formOCPT.iocpt.ChangeTo(ocpt);
+                formOCPT.FillParameters();
+                formOCPT.ShowDialog();
+            }
+            else if (test is TAFEL tafel)
+            {
+                formTAFEL.itafel.ChangeTo(tafel);
+                formTAFEL.FillParameters();
+                formTAFEL.ShowDialog();
+            }
+        }
+
+        private void MenuItemFRead_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog dlg = new OpenFileDialog();
+            dlg.Filter = "Macro Text File|*.txt|Macro File|*.mcr|All Files|*.*";
+            if (dlg.ShowDialog() == DialogResult.OK)
+                readMacro(dlg.FileName);
         }
     }
 }

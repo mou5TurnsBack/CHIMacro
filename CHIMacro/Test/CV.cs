@@ -12,14 +12,9 @@
         public double qt;
         public int sens;
         public bool isAutosens;
-
-        public static int countCV = 0;
-
         public CV()
         {
-            countCV++;
             tech = "cv";
-            // default parameters
             ei = 0;
             eh = 0.5;
             el = -0.5;
@@ -32,12 +27,9 @@
             isAutosens = false;
             fileName = "Run unsaved";
         }
-
         public CV(double ei, double eh, double el, PN pn, double v, int cl, double si, double qt, int sens, bool isAutosens, string fileName)
         {
-            countCV++;
             tech = "cv";
-            // parameters
             this.ei = ei;
             this.eh = eh;
             this.el = el;
@@ -50,20 +42,50 @@
             this.isAutosens = isAutosens;
             this.fileName = fileName;
         }
-
+        public CV(CV gcv)
+        {
+            tech = "cv";
+            ei = gcv.ei;
+            eh = gcv.eh;
+            el = gcv.el;
+            pn = gcv.pn;
+            v = gcv.v;
+            cl = gcv.cl;
+            si = gcv.si;
+            qt = gcv.qt;
+            sens = gcv.sens;
+            isAutosens = gcv.isAutosens;
+            fileName = gcv.fileName;
+        }
+        public override void ChangeTo(AbstractTest gt)
+        {
+            if (gt is CV gcv)
+            {
+                tech = "cv";
+                ei = gcv.ei;
+                eh = gcv.eh;
+                el = gcv.el;
+                pn = gcv.pn;
+                v = gcv.v;
+                cl = gcv.cl;
+                si = gcv.si;
+                qt = gcv.qt;
+                sens = gcv.sens;
+                isAutosens = gcv.isAutosens;
+                fileName = gcv.fileName;
+            }
+        }
         public override string AutoNaming()
         {
             if (pn == PN.p)
-                return $"CV_{el}_{eh}_{v}_{countCV}";
+                return $"CV_{el}_{eh}_{v}";
             else
-                return $"CV_{eh}_{el}_{v}_{countCV}";
+                return $"CV_{eh}_{el}_{v}";
         }
-
         public override string ToString()
         {
             return AutoNaming();
         }
-
         public override string GetCommand()
         {
             string flagAuto = isAutosens ? "autosens\n\n" : "\n";

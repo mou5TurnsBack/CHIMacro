@@ -9,6 +9,7 @@
 
         public abstract string GetCommand();
         public abstract string AutoNaming();
+        public abstract void ChangeTo(AbstractTest gt);
     }
 
 }

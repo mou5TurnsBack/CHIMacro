@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             this.menuStrip1 = new System.Windows.Forms.MenuStrip();
             this.MenuItemTechniques = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuItemTCV = new System.Windows.Forms.ToolStripMenuItem();
@@ -44,8 +45,12 @@
             this.MenuItemFSaveas = new System.Windows.Forms.ToolStripMenuItem();
             this.MenuItemSettings = new System.Windows.Forms.ToolStripMenuItem();
             this.listBoxTests = new System.Windows.Forms.ListBox();
+            this.listBoxContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
+            this.menuEdit = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuDelete = new System.Windows.Forms.ToolStripMenuItem();
             this.labelTests = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
+            this.listBoxContextMenu.SuspendLayout();
             this.SuspendLayout();
             // 
             // menuStrip1
@@ -118,7 +123,7 @@
             this.MenuItemTCP.Text = "CP - Chronopotentiometry";
             this.MenuItemTCP.Click += new System.EventHandler(this.MenuItemTCP_Click);
             // 
-            // MenuItemTOCP
+            // MenuItemTOCPT
             // 
             this.MenuItemTOCPT.Name = "MenuItemTOCPT";
             this.MenuItemTOCPT.Size = new System.Drawing.Size(348, 26);
@@ -148,6 +153,7 @@
             this.MenuItemFRead.Name = "MenuItemFRead";
             this.MenuItemFRead.Size = new System.Drawing.Size(239, 26);
             this.MenuItemFRead.Text = "Read Macro";
+            this.MenuItemFRead.Click += new System.EventHandler(this.MenuItemFRead_Click);
             // 
             // MenuItemFSave
             // 
@@ -173,12 +179,37 @@
             // 
             // listBoxTests
             // 
+            this.listBoxTests.ContextMenuStrip = this.listBoxContextMenu;
             this.listBoxTests.FormattingEnabled = true;
             this.listBoxTests.ItemHeight = 15;
             this.listBoxTests.Location = new System.Drawing.Point(15, 64);
             this.listBoxTests.Name = "listBoxTests";
             this.listBoxTests.Size = new System.Drawing.Size(423, 349);
             this.listBoxTests.TabIndex = 1;
+            this.listBoxTests.DoubleClick += new System.EventHandler(this.ListBoxTests_DoubleClick);
+            // 
+            // listBoxContextMenu
+            // 
+            this.listBoxContextMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
+            this.listBoxContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuEdit,
+            this.menuDelete});
+            this.listBoxContextMenu.Name = "listBoxContextMenu";
+            this.listBoxContextMenu.Size = new System.Drawing.Size(127, 52);
+            // 
+            // menuEdit
+            // 
+            this.menuEdit.Name = "menuEdit";
+            this.menuEdit.Size = new System.Drawing.Size(126, 24);
+            this.menuEdit.Text = "Edit";
+            this.menuEdit.Click += new System.EventHandler(this.ListBoxMenuEdit_Click);
+            // 
+            // menuDelete
+            // 
+            this.menuDelete.Name = "menuDelete";
+            this.menuDelete.Size = new System.Drawing.Size(126, 24);
+            this.menuDelete.Text = "Delete";
+            this.menuDelete.Click += new System.EventHandler(this.ListBoxMenuDelete_Click);
             // 
             // labelTests
             // 
@@ -202,6 +233,7 @@
             this.Text = "CHIMacro 6";
             this.menuStrip1.ResumeLayout(false);
             this.menuStrip1.PerformLayout();
+            this.listBoxContextMenu.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -226,5 +258,9 @@
         private System.Windows.Forms.ToolStripMenuItem MenuItemSettings;
         private System.Windows.Forms.ListBox listBoxTests;
         private System.Windows.Forms.Label labelTests;
+        private System.Windows.Forms.ContextMenuStrip listBoxContextMenu;
+        private System.Windows.Forms.ToolStripMenuItem menuEdit;
+        private System.Windows.Forms.ToolStripMenuItem menuDelete;
+
     }
 }

@@ -5,10 +5,8 @@
         public double st;
         public double eh;
         public double el;
-        public static int countOCPT = 0;
         public OCPT()
         {
-            countOCPT++;
             tech = "ocpt";
             st = 100;
             eh = 10;
@@ -17,16 +15,34 @@
         }
         public OCPT(double st, double eh, double el, string fileName)
         {
-            countOCPT++;
             tech = "ocpt";
             this.st = st;
             this.eh = eh;
             this.el = el;
             this.fileName = fileName;
         }
+        public OCPT(OCPT gocpt)
+        {
+            tech = "ocpt";
+            st = gocpt.st;
+            eh = gocpt.eh;
+            el = gocpt.el;
+            fileName = gocpt.fileName;
+        }
+        public override void ChangeTo(AbstractTest gt)
+        {
+            if (gt is OCPT gocpt)
+            {
+                tech = "ocpt";
+                st = gocpt.st;
+                eh = gocpt.eh;
+                el = gocpt.el;
+                fileName = gocpt.fileName;
+            }
+        }
         public override string AutoNaming()
         {
-            return $"OCPT_{st}_{countOCPT}";
+            return $"OCPT_{st}";
         }
         public override string ToString()
         {

@@ -12,10 +12,9 @@
         public double si;
         public int cl;
         public Priority priority;
-        public static int countCP = 0;
+
         public CP()
         {
-            countCP++;
             tech = "cp";
             ic = 0.001;
             ia = 0.001;
@@ -31,7 +30,6 @@
         }
         public CP(double ic, double ia, double eh, double el, double tc, double ta, PN pn, double si, int cl, Priority priority, string fileName)
         {
-            countCP++;
             tech = "cp";
             this.ic = ic;
             this.ia = ia;
@@ -45,12 +43,49 @@
             this.priority = priority;
             this.fileName = fileName;
         }
+
+        public CP(CP gcp)
+        {
+            // for deep copy
+            tech = "cp";
+            ic = gcp.ic;
+            ia = gcp.ia;
+            eh = gcp.eh;
+            el = gcp.el;
+            tc = gcp.tc;
+            ta = gcp.ta;
+            pn = gcp.pn;
+            si = gcp.si;
+            cl = gcp.cl;
+            priority = gcp.priority;
+            fileName = gcp.fileName;
+        }
+
+        public override void ChangeTo(AbstractTest gt)
+        {
+            if(gt is CP gcp)
+            {
+                tech = "cp";
+                ic = gcp.ic;
+                ia = gcp.ia;
+                eh = gcp.eh;
+                el = gcp.el;
+                tc = gcp.tc;
+                ta = gcp.ta;
+                pn = gcp.pn;
+                si = gcp.si;
+                cl = gcp.cl;
+                priority = gcp.priority;
+                fileName = gcp.fileName;
+            }
+        }
+
         public override string AutoNaming()
         {
             if (pn == PN.p)
-                return $"CP_{ic}_{countCP}";
+                return $"CP_{ic}";
             else
-                return $"CP_{ia}_{countCP}";
+                return $"CP_{ia}";
         }
         public override string ToString()
         {

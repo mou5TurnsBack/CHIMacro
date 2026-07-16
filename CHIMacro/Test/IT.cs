@@ -7,10 +7,8 @@
         public double st;
         public double qt;
         public int sens;
-        public static int countIT = 0;
         public IT()
         {
-            countIT++;
             tech = "i-t";
             ei = 0;
             si = 0.1;
@@ -21,7 +19,6 @@
         }
         public IT(double ei, double si, double st, double qt, int sens, string fileName)
         {
-            countIT++;
             tech = "i-t";
             this.ei = ei;
             this.si = si;
@@ -30,9 +27,32 @@
             this.sens = sens;
             this.fileName = fileName;
         }
+        public IT(IT git)
+        {
+            tech = "i-t";
+            ei = git.ei;
+            si = git.si;
+            st = git.st;
+            qt = git.qt;
+            sens = git.sens;
+            fileName = git.fileName;
+        }
+        public override void ChangeTo(AbstractTest gt)
+        {
+            if (gt is IT git)
+            {
+                tech = "i-t";
+                ei = git.ei;
+                si = git.si;
+                st = git.st;
+                qt = git.qt;
+                sens = git.sens;
+                fileName = git.fileName;
+            }
+        }
         public override string AutoNaming()
         {
-            return $"it_{ei}_{countIT}";
+            return $"it_{ei}";
         }
         public override string ToString()
         {
