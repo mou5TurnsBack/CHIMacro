@@ -14,7 +14,8 @@ namespace CHIMacro
 {
     public partial class MainForm : Form
     {
-        string macroPath = null;
+        string macroPath = "";
+        string filePath = null;
 
         [STAThread]
         public static void Main(string[] args)
@@ -147,6 +148,9 @@ namespace CHIMacro
                 else if ((m = Regex.Match(trimmed, @"^folder\s*[:=]\s*(.+)$")).Success)
                     macroPath = m.Groups[1].Value;
             }
+
+            textBoxMPath.Text = macroPath;
+            filePath = path;
         }
 
         public static FileNameValidity CheckFileNameValidity(string fn)
@@ -246,14 +250,15 @@ namespace CHIMacro
             formOCPT.ShowDialog();
         }
 
-        private void ListBoxTests_DoubleClick(object sender, EventArgs e)
-        {
-            if (listBoxTests.SelectedItem is AbstractTest test)
-            {
-                pointer = test;
-                OpenTestEditForm(test);
-            }
-        }
+        // Disabled by drag event
+        //private void ListBoxTests_DoubleClick(object sender, EventArgs e)
+        //{
+        //    if (listBoxTests.SelectedItem is AbstractTest test)
+        //    {
+        //        pointer = test;
+        //        OpenTestEditForm(test);
+        //    }
+        //}
         private void ListBoxMenuEdit_Click(object sender, EventArgs e)
         {
             if (listBoxTests.SelectedItem is AbstractTest test)
@@ -321,6 +326,151 @@ namespace CHIMacro
             dlg.Filter = "Macro Text File|*.txt|Macro File|*.mcr|All Files|*.*";
             if (dlg.ShowDialog() == DialogResult.OK)
                 readMacro(dlg.FileName);
+        }
+
+        private int dragStartIndex = -1;
+        private void listBoxTests_MouseDown(object sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                dragStartIndex = listBoxTests.IndexFromPoint(e.Location);
+                if (dragStartIndex != ListBox.NoMatches)
+                {
+                    var dragItem = listBoxTests.Items[dragStartIndex];
+                    listBoxTests.DoDragDrop(dragItem, DragDropEffects.Move);
+                }
+            }
+        }
+
+        private void listBoxTests_DragOver(object sender, DragEventArgs e)
+        {
+            e.Effect = DragDropEffects.Move;
+        }
+
+        private void listBoxTests_DragDrop(object sender, DragEventArgs e)
+        {
+            Point pt = listBoxTests.PointToClient(new Point(e.X, e.Y));
+            int targetIndex = listBoxTests.IndexFromPoint(pt);
+            if (targetIndex == ListBox.NoMatches)
+                targetIndex = listBoxTests.Items.Count - 1;
+
+            if (dragStartIndex >= 0 && dragStartIndex != targetIndex)
+            {
+                var item = listBoxTests.Items[dragStartIndex];
+                listBoxTests.Items.RemoveAt(dragStartIndex);
+                listBoxTests.Items.Insert(targetIndex, item);
+
+                RefreshAll();
+            }
+            dragStartIndex = -1;
+        }
+
+        private void ListBoxMenuMTop_Click(object sender, EventArgs e)
+        {
+            if (listBoxTests.SelectedIndex != -1)
+            {
+                var item = listBoxTests.Items[listBoxTests.SelectedIndex];
+                listBoxTests.Items.RemoveAt(listBoxTests.SelectedIndex);
+                listBoxTests.Items.Insert(0, item);
+
+                RefreshAll();
+            }
+        }
+
+        private void ListBoxMenuMBottom_Click(object sender, EventArgs e)
+        {
+            if (listBoxTests.SelectedIndex != -1)
+            {
+                var item = listBoxTests.Items[listBoxTests.SelectedIndex];
+                listBoxTests.Items.RemoveAt(listBoxTests.SelectedIndex);
+                listBoxTests.Items.Insert(listBoxTests.Items.Count, item);
+
+                RefreshAll();
+            }
+        }
+
+        private void MenuItemFNew_Click(object sender, EventArgs e)
+        {
+            macroPath = "";
+            filePath = null;
+            listBoxTests.Items.Clear();
+            textBoxMPath.Text = macroPath;
+            
+        }
+
+        private void MenuItemFSave_Click(object sender, EventArgs e)
+        {
+            if (CheckMPath())
+            {
+                if (filePath == null)
+                {
+                    OpenFileDialog dlg = new OpenFileDialog();
+                    dlg.Filter = "Macro Text File|*.txt|Macro File|*.mcr";
+                    if (dlg.ShowDialog() == DialogResult.OK)
+                    {
+                        filePath = dlg.FileName;
+                        SaveFile(filePath);
+                    }
+                }
+                else
+                    SaveFile(filePath);
+            }
+        }
+
+        private void MenuItemFSaveas_Click(object sender, EventArgs e)
+        {
+            if (CheckMPath())
+            {
+                OpenFileDialog dlg = new OpenFileDialog();
+                dlg.Filter = "Macro Text File|*.txt|Macro File|*.mcr";
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    filePath = dlg.FileName;
+                    SaveFile(filePath);
+                }
+            }
+        }
+
+        private bool CheckMPath()
+        {
+            bool isEmpty = macroPath == "";
+            if (isEmpty) MessageBox.Show("Save path for the data files is empty.", "Missing Field", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            return !isEmpty;
+        }
+
+        private void SaveFile(string path)
+        {
+            macroPath = textBoxMPath.Text;
+            
+            List<string> outputLines = new List<string>();
+
+            outputLines.Add("# Input file folder below, no point is allowed");
+            outputLines.Add($"folder:{macroPath}");
+            outputLines.Add("# Click 'Test' to test syntax");
+            outputLines.Add("# Click 'Run Macro' to begin the batch test\n\n");
+
+            foreach (var item in listBoxTests.Items)
+            {
+                if (item is AbstractTest test)
+                {
+                    string cmdText = test.GetCommand();
+                    string[] cmdLines = cmdText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+                    outputLines.AddRange(cmdLines);
+                }
+            }
+            File.WriteAllLines(path, outputLines.ToArray(), Encoding.UTF8);
+        }
+
+        private void buttonMPath_Click(object sender, EventArgs e)
+        {
+            FolderBrowserDialog fbd = new FolderBrowserDialog();
+            fbd.Description = "Save data files to";
+            if (!string.IsNullOrEmpty(macroPath)) fbd.SelectedPath = macroPath;
+            if (fbd.ShowDialog() == DialogResult.OK)
+            {
+                macroPath = fbd.SelectedPath;
+                textBoxMPath.Text = macroPath;
+            }
         }
     }
 }

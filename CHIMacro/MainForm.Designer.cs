@@ -48,7 +48,12 @@
             this.listBoxContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
             this.menuEdit = new System.Windows.Forms.ToolStripMenuItem();
             this.menuDelete = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuMTop = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuMBottom = new System.Windows.Forms.ToolStripMenuItem();
             this.labelTests = new System.Windows.Forms.Label();
+            this.textBoxMPath = new System.Windows.Forms.TextBox();
+            this.buttonMPath = new System.Windows.Forms.Button();
+            this.labelMPath = new System.Windows.Forms.Label();
             this.menuStrip1.SuspendLayout();
             this.listBoxContextMenu.SuspendLayout();
             this.SuspendLayout();
@@ -147,6 +152,7 @@
             this.MenuItemFNew.Name = "MenuItemFNew";
             this.MenuItemFNew.Size = new System.Drawing.Size(239, 26);
             this.MenuItemFNew.Text = "New Macro";
+            this.MenuItemFNew.Click += new System.EventHandler(this.MenuItemFNew_Click);
             // 
             // MenuItemFRead
             // 
@@ -162,6 +168,7 @@
             this.MenuItemFSave.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.S)));
             this.MenuItemFSave.Size = new System.Drawing.Size(239, 26);
             this.MenuItemFSave.Text = "Save Macro";
+            this.MenuItemFSave.Click += new System.EventHandler(this.MenuItemFSave_Click);
             // 
             // MenuItemFSaveas
             // 
@@ -170,15 +177,18 @@
             | System.Windows.Forms.Keys.S)));
             this.MenuItemFSaveas.Size = new System.Drawing.Size(239, 26);
             this.MenuItemFSaveas.Text = "Save As";
+            this.MenuItemFSaveas.Click += new System.EventHandler(this.MenuItemFSaveas_Click);
             // 
             // MenuItemSettings
             // 
             this.MenuItemSettings.Name = "MenuItemSettings";
             this.MenuItemSettings.Size = new System.Drawing.Size(81, 24);
             this.MenuItemSettings.Text = "Settings";
+            this.MenuItemSettings.Visible = false;
             // 
             // listBoxTests
             // 
+            this.listBoxTests.AllowDrop = true;
             this.listBoxTests.ContextMenuStrip = this.listBoxContextMenu;
             this.listBoxTests.FormattingEnabled = true;
             this.listBoxTests.ItemHeight = 15;
@@ -186,30 +196,48 @@
             this.listBoxTests.Name = "listBoxTests";
             this.listBoxTests.Size = new System.Drawing.Size(423, 349);
             this.listBoxTests.TabIndex = 1;
-            this.listBoxTests.DoubleClick += new System.EventHandler(this.ListBoxTests_DoubleClick);
+            this.listBoxTests.DragDrop += new System.Windows.Forms.DragEventHandler(this.listBoxTests_DragDrop);
+            this.listBoxTests.DragOver += new System.Windows.Forms.DragEventHandler(this.listBoxTests_DragOver);
+            this.listBoxTests.MouseDown += new System.Windows.Forms.MouseEventHandler(this.listBoxTests_MouseDown);
             // 
             // listBoxContextMenu
             // 
             this.listBoxContextMenu.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.listBoxContextMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.menuEdit,
-            this.menuDelete});
+            this.menuDelete,
+            this.menuMTop,
+            this.menuMBottom});
             this.listBoxContextMenu.Name = "listBoxContextMenu";
-            this.listBoxContextMenu.Size = new System.Drawing.Size(127, 52);
+            this.listBoxContextMenu.Size = new System.Drawing.Size(201, 100);
             // 
             // menuEdit
             // 
             this.menuEdit.Name = "menuEdit";
-            this.menuEdit.Size = new System.Drawing.Size(126, 24);
+            this.menuEdit.Size = new System.Drawing.Size(200, 24);
             this.menuEdit.Text = "Edit";
             this.menuEdit.Click += new System.EventHandler(this.ListBoxMenuEdit_Click);
             // 
             // menuDelete
             // 
             this.menuDelete.Name = "menuDelete";
-            this.menuDelete.Size = new System.Drawing.Size(126, 24);
+            this.menuDelete.Size = new System.Drawing.Size(200, 24);
             this.menuDelete.Text = "Delete";
             this.menuDelete.Click += new System.EventHandler(this.ListBoxMenuDelete_Click);
+            // 
+            // menuMTop
+            // 
+            this.menuMTop.Name = "menuMTop";
+            this.menuMTop.Size = new System.Drawing.Size(200, 24);
+            this.menuMTop.Text = "Move to top";
+            this.menuMTop.Click += new System.EventHandler(this.ListBoxMenuMTop_Click);
+            // 
+            // menuMBottom
+            // 
+            this.menuMBottom.Name = "menuMBottom";
+            this.menuMBottom.Size = new System.Drawing.Size(200, 24);
+            this.menuMBottom.Text = "Move to bottom";
+            this.menuMBottom.Click += new System.EventHandler(this.ListBoxMenuMBottom_Click);
             // 
             // labelTests
             // 
@@ -220,11 +248,40 @@
             this.labelTests.TabIndex = 2;
             this.labelTests.Text = "Tests";
             // 
+            // textBoxMPath
+            // 
+            this.textBoxMPath.Location = new System.Drawing.Point(15, 448);
+            this.textBoxMPath.Name = "textBoxMPath";
+            this.textBoxMPath.Size = new System.Drawing.Size(290, 25);
+            this.textBoxMPath.TabIndex = 3;
+            // 
+            // buttonMPath
+            // 
+            this.buttonMPath.Location = new System.Drawing.Point(311, 448);
+            this.buttonMPath.Name = "buttonMPath";
+            this.buttonMPath.Size = new System.Drawing.Size(126, 24);
+            this.buttonMPath.TabIndex = 4;
+            this.buttonMPath.Text = "Open Folder";
+            this.buttonMPath.UseVisualStyleBackColor = true;
+            this.buttonMPath.Click += new System.EventHandler(this.buttonMPath_Click);
+            // 
+            // labelMPath
+            // 
+            this.labelMPath.AutoSize = true;
+            this.labelMPath.Location = new System.Drawing.Point(12, 426);
+            this.labelMPath.Name = "labelMPath";
+            this.labelMPath.Size = new System.Drawing.Size(151, 15);
+            this.labelMPath.TabIndex = 5;
+            this.labelMPath.Text = "Save data files to";
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(456, 450);
+            this.ClientSize = new System.Drawing.Size(456, 500);
+            this.Controls.Add(this.labelMPath);
+            this.Controls.Add(this.buttonMPath);
+            this.Controls.Add(this.textBoxMPath);
             this.Controls.Add(this.labelTests);
             this.Controls.Add(this.listBoxTests);
             this.Controls.Add(this.menuStrip1);
@@ -261,6 +318,10 @@
         private System.Windows.Forms.ContextMenuStrip listBoxContextMenu;
         private System.Windows.Forms.ToolStripMenuItem menuEdit;
         private System.Windows.Forms.ToolStripMenuItem menuDelete;
-
+        private System.Windows.Forms.ToolStripMenuItem menuMTop;
+        private System.Windows.Forms.ToolStripMenuItem menuMBottom;
+        private System.Windows.Forms.TextBox textBoxMPath;
+        private System.Windows.Forms.Button buttonMPath;
+        private System.Windows.Forms.Label labelMPath;
     }
 }
