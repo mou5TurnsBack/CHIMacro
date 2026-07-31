@@ -47,6 +47,7 @@ namespace CHIMacro.TestForms
             iimp.isImpAutosens = chk_impAutoSens.Checked;
             iimp.fileName = txt_fileName.Text;
             main.pointer.ChangeTo(iimp);
+            main.CheckDuplicateFileName();
             main.RefreshAll();
             DialogResult = DialogResult.OK;
             Close();

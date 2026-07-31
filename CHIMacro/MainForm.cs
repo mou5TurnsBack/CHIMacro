@@ -250,15 +250,14 @@ namespace CHIMacro
             formOCPT.ShowDialog();
         }
 
-        // Disabled by drag event
-        //private void ListBoxTests_DoubleClick(object sender, EventArgs e)
-        //{
-        //    if (listBoxTests.SelectedItem is AbstractTest test)
-        //    {
-        //        pointer = test;
-        //        OpenTestEditForm(test);
-        //    }
-        //}
+        private void ListBoxTests_DoubleClick(object sender, EventArgs e)
+        {
+            if (listBoxTests.SelectedItem is AbstractTest test)
+            {
+                pointer = test;
+                OpenTestEditForm(test);
+            }
+        }
         private void ListBoxMenuEdit_Click(object sender, EventArgs e)
         {
             if (listBoxTests.SelectedItem is AbstractTest test)
@@ -329,15 +328,15 @@ namespace CHIMacro
         }
 
         private int dragStartIndex = -1;
+        private Point mouseDownPoint;
         private void listBoxTests_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {
-                dragStartIndex = listBoxTests.IndexFromPoint(e.Location);
-                if (dragStartIndex != ListBox.NoMatches)
+                if (e.Button == MouseButtons.Left)
                 {
-                    var dragItem = listBoxTests.Items[dragStartIndex];
-                    listBoxTests.DoDragDrop(dragItem, DragDropEffects.Move);
+                    dragStartIndex = listBoxTests.IndexFromPoint(e.Location);
+                    mouseDownPoint = e.Location;
                 }
             }
         }
@@ -400,7 +399,9 @@ namespace CHIMacro
 
         private void MenuItemFSave_Click(object sender, EventArgs e)
         {
-            if (CheckMPath())
+            if (CheckDuplicateFileName())
+                MessageBox.Show("Some file names are duplicated. Rename the colored items.", "Duplicated file name.", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else if (CheckMPath())
             {
                 if (filePath == null)
                 {
@@ -419,6 +420,8 @@ namespace CHIMacro
 
         private void MenuItemFSaveas_Click(object sender, EventArgs e)
         {
+            if (CheckDuplicateFileName())
+                MessageBox.Show("Some file names are duplicated. Rename the colored items.", "Duplicated file name.", MessageBoxButtons.OK, MessageBoxIcon.Error);
             if (CheckMPath())
             {
                 OpenFileDialog dlg = new OpenFileDialog();
@@ -472,5 +475,108 @@ namespace CHIMacro
                 textBoxMPath.Text = macroPath;
             }
         }
+
+        private void listBoxTests_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (dragStartIndex == -1 || e.Button != MouseButtons.Left)
+                return;
+            int dx = Math.Abs(e.X - mouseDownPoint.X);
+            int dy = Math.Abs(e.Y - mouseDownPoint.Y);
+
+            int dragX = SystemInformation.DragSize.Width;
+            int dragY = SystemInformation.DragSize.Height;
+            if (dx > dragX || dy > dragY)
+            {
+                var dragItem = listBoxTests.Items[dragStartIndex];
+                listBoxTests.DoDragDrop(dragItem, DragDropEffects.Move);
+                dragStartIndex = -1;
+            }
+        }
+
+        private Dictionary<string, Color> dupFileColorMap = new Dictionary<string, Color>();
+        private readonly Color[] markColors = new Color[]
+        {
+            Color.FromArgb(255,200,200), // #FFC8C8
+            Color.FromArgb(200,230,255), // #C8E6FF
+            Color.FromArgb(220,255,200), // #DCFFC8
+            Color.FromArgb(255,240,180), // #FFF0B4
+            Color.FromArgb(240,200,255), // #F0C8FF
+            Color.FromArgb(255,210,170), // #FFD2AA
+            Color.FromArgb(190,245,230), // #BEF5E6
+            Color.FromArgb(250,220,255), // #FADCFF
+            Color.FromArgb(235,245,180), // #EBF5B4
+            Color.FromArgb(255,190,220), // #FFBEDC
+            Color.FromArgb(205,220,255), // #CDDCFF
+            Color.FromArgb(255,230,200), // #FFE6C8
+            Color.FromArgb(210,250,225), // #D2FAE1
+            Color.FromArgb(245,225,190), // #F5E1BE
+            Color.FromArgb(225,210,250), // #E1D2FA
+            Color.FromArgb(255,215,235), // #FFD7EB
+            Color.FromArgb(200,240,210), // #C8F0D2
+            Color.FromArgb(240,235,200), // #F0EBC8
+            Color.FromArgb(230,205,245), // #E6CDF5
+            Color.FromArgb(250,210,200)  // #FAD2C8
+        };
+
+        public bool CheckDuplicateFileName()
+        {
+            bool isDuplicated = false;
+            dupFileColorMap.Clear();
+            Dictionary<string, List<AbstractTest>> fileGroups = new Dictionary<string, List<AbstractTest>>();
+
+            foreach (var obj in listBoxTests.Items)
+            {
+                if (obj is AbstractTest test)
+                {
+                    string fn = test.fileName ?? string.Empty;
+                    if (!fileGroups.ContainsKey(fn))
+                        fileGroups[fn] = new List<AbstractTest>();
+                    fileGroups[fn].Add(test);
+                }
+            }
+
+            int colorIdx = 0;
+            foreach (var pair in fileGroups)
+            {
+                // only color pair with more than one item
+                if (pair.Value.Count > 1)
+                {
+                    isDuplicated = true;
+                    Color c = markColors[colorIdx % markColors.Length];
+                    dupFileColorMap[pair.Key] = c;
+                    colorIdx++;
+                }
+            }
+
+            listBoxTests.Invalidate();
+            return isDuplicated;
+        }
+
+        private void listBoxTests_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0 || e.Index >= listBoxTests.Items.Count) return;
+            var item = listBoxTests.Items[e.Index] as AbstractTest;
+
+            Color backColor = Color.White;
+            if (item != null && dupFileColorMap.ContainsKey(item.fileName))
+            {
+                backColor = dupFileColorMap[item.fileName];
+            }
+
+            // selected item color override
+            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
+                backColor = SystemColors.Highlight;
+
+            using (SolidBrush backBrush = new SolidBrush(backColor))
+            using (SolidBrush textBrush = new SolidBrush(e.ForeColor))
+            {
+                e.Graphics.FillRectangle(backBrush, e.Bounds);
+                e.Graphics.DrawString(listBoxTests.GetItemText(item), e.Font, textBrush, e.Bounds.X, e.Bounds.Y);
+            }
+            e.DrawFocusRectangle();
+        }
+
+
+
     }
 }

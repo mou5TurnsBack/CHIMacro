@@ -63,6 +63,7 @@ namespace CHIMacro.TestForms
             icp.fileName = txt_fileName.Text;
             // change pointer
             main.pointer.ChangeTo(icp);
+            main.CheckDuplicateFileName();
             main.RefreshAll();
             DialogResult = DialogResult.OK;
             Close();
