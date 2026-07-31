@@ -250,15 +250,14 @@ namespace CHIMacro
             formOCPT.ShowDialog();
         }
 
-        // Disabled by drag event
-        //private void ListBoxTests_DoubleClick(object sender, EventArgs e)
-        //{
-        //    if (listBoxTests.SelectedItem is AbstractTest test)
-        //    {
-        //        pointer = test;
-        //        OpenTestEditForm(test);
-        //    }
-        //}
+        private void ListBoxTests_DoubleClick(object sender, EventArgs e)
+        {
+            if (listBoxTests.SelectedItem is AbstractTest test)
+            {
+                pointer = test;
+                OpenTestEditForm(test);
+            }
+        }
         private void ListBoxMenuEdit_Click(object sender, EventArgs e)
         {
             if (listBoxTests.SelectedItem is AbstractTest test)
@@ -329,15 +328,15 @@ namespace CHIMacro
         }
 
         private int dragStartIndex = -1;
+        private Point mouseDownPoint;
         private void listBoxTests_MouseDown(object sender, MouseEventArgs e)
         {
             if (e.Button == MouseButtons.Left)
             {
-                dragStartIndex = listBoxTests.IndexFromPoint(e.Location);
-                if (dragStartIndex != ListBox.NoMatches)
+                if (e.Button == MouseButtons.Left)
                 {
-                    var dragItem = listBoxTests.Items[dragStartIndex];
-                    listBoxTests.DoDragDrop(dragItem, DragDropEffects.Move);
+                    dragStartIndex = listBoxTests.IndexFromPoint(e.Location);
+                    mouseDownPoint = e.Location;
                 }
             }
         }
@@ -470,6 +469,23 @@ namespace CHIMacro
             {
                 macroPath = fbd.SelectedPath;
                 textBoxMPath.Text = macroPath;
+            }
+        }
+
+        private void listBoxTests_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (dragStartIndex == -1 || e.Button != MouseButtons.Left)
+                return;
+            int dx = Math.Abs(e.X - mouseDownPoint.X);
+            int dy = Math.Abs(e.Y - mouseDownPoint.Y);
+
+            int dragX = SystemInformation.DragSize.Width;
+            int dragY = SystemInformation.DragSize.Height;
+            if (dx > dragX || dy > dragY)
+            {
+                var dragItem = listBoxTests.Items[dragStartIndex];
+                listBoxTests.DoDragDrop(dragItem, DragDropEffects.Move);
+                dragStartIndex = -1;
             }
         }
     }

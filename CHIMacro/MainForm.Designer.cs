@@ -198,7 +198,9 @@
             this.listBoxTests.TabIndex = 1;
             this.listBoxTests.DragDrop += new System.Windows.Forms.DragEventHandler(this.listBoxTests_DragDrop);
             this.listBoxTests.DragOver += new System.Windows.Forms.DragEventHandler(this.listBoxTests_DragOver);
+            this.listBoxTests.DoubleClick += new System.EventHandler(this.ListBoxTests_DoubleClick);
             this.listBoxTests.MouseDown += new System.Windows.Forms.MouseEventHandler(this.listBoxTests_MouseDown);
+            this.listBoxTests.MouseMove += new System.Windows.Forms.MouseEventHandler(this.listBoxTests_MouseMove);
             // 
             // listBoxContextMenu
             // 
