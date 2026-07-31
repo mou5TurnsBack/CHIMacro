@@ -201,6 +201,8 @@
             this.listBoxTests.DoubleClick += new System.EventHandler(this.ListBoxTests_DoubleClick);
             this.listBoxTests.MouseDown += new System.Windows.Forms.MouseEventHandler(this.listBoxTests_MouseDown);
             this.listBoxTests.MouseMove += new System.Windows.Forms.MouseEventHandler(this.listBoxTests_MouseMove);
+            this.listBoxTests.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.listBoxTests.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.listBoxTests_DrawItem);
             // 
             // listBoxContextMenu
             // 

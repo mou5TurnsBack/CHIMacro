@@ -40,6 +40,7 @@ namespace CHIMacro.TestForms
             iocpt.el = double.Parse(txt_el.Text);
             iocpt.fileName = txt_fileName.Text;
             main.pointer.ChangeTo(iocpt);
+            main.CheckDuplicateFileName();
             main.RefreshAll();
             DialogResult = DialogResult.OK;
             Close();

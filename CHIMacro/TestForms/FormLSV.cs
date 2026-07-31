@@ -47,6 +47,7 @@ namespace CHIMacro.TestForms
             ilsv.isAutosens = chk_autoSens.Checked;
             ilsv.fileName = txt_fileName.Text;
             main.pointer.ChangeTo(ilsv);
+            main.CheckDuplicateFileName();
             main.RefreshAll();
             DialogResult = DialogResult.OK;
             Close();

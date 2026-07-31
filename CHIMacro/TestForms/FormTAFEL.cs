@@ -49,6 +49,7 @@ namespace CHIMacro.TestForms
             itafel.isAutosens = chk_autoSens.Checked;
             itafel.fileName = txt_fileName.Text;
             main.pointer.ChangeTo(itafel);
+            main.CheckDuplicateFileName();
             main.RefreshAll();
             DialogResult = DialogResult.OK;
             Close();

@@ -43,6 +43,7 @@ namespace CHIMacro.TestForms
             iit.sens = int.Parse(cbo_sens.Text.Split('-')[1]);
             iit.fileName = txt_fileName.Text;
             main.pointer.ChangeTo(iit);
+            main.CheckDuplicateFileName();
             main.RefreshAll();
             DialogResult = DialogResult.OK;
             Close();
